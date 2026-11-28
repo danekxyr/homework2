@@ -1,0 +1,15 @@
+flowchart TD
+    Start([Начало]) --> Load[Загрузка results.txt в data]
+    Load --> CheckLoad{Загрузка успешна?}
+    CheckLoad -- Нет --> ErrLoad[/Вывод Load error/] --> End([Конец])
+    CheckLoad -- Да --> Menu[/Вывод меню и ввод command/]
+    Menu --> CheckInput{Ввод command корректен?}
+    CheckInput -- Нет --> ErrInput[/Вывод Input error/] --> End
+    CheckInput -- Да --> Switch{Выбор команды}
+    Switch -- "0" --> End
+    Switch -- "1" --> Cmd1[Вывод всех записей или No data] --> Menu
+    Switch -- "2" --> Cmd2[Расчёт и вывод статистики] --> Menu
+    Switch -- "3" --> Cmd3[Ввод id и линейный поиск] --> Menu
+    Switch -- "4" --> Cmd4[Вывод записей с score 60..80<br/>вариант 3] --> Menu
+    Switch -- "5" --> Cmd5[Сохранение в report.txt] --> Menu
+    Switch -- Другое --> CmdDef[/Вывод Unknown command/] --> Menu
